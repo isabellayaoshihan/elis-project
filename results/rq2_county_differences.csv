@@ -1,0 +1,5 @@
+contrast,measure,sample,n_counties,median_group,median_reference,median_difference_pct_points,share_counties_group_higher,wilcoxon_p_value
+recent: interstate in-migrants vs nonmovers,ba_plus_share,in-migrant CV <= 40%,2309,34.39153439153439,23.632964636236174,8.642342003275388,74.88090082286705,5.848591386696371e-161
+recent: interstate in-migrants vs nonmovers,age20_34_share,in-migrant CV <= 40%,2309,32.423651721897336,16.016821319193674,16.124792469507987,90.12559549588566,0.0
+lifetime: born in other state vs born in state,ba_plus_share,all screened counties,3080,25.95558451621993,20.674361416333408,5.834696427514123,81.75324675324676,9.63595907068914e-310
+lifetime: born in other state vs born in state,age18_34_share,all screened counties,3080,18.613839132247733,20.11118285912577,-1.4046305794635128,40.064935064935064,1.3002930048542567e-24
