@@ -7,7 +7,6 @@ Project contributor: Eric Shi, Lyric Li, Isabella Yao，Susu Tran
 
 
 
-
 ### Software Requirements and Environment Setup
 
 The workflow requires Python 3.12, Git, and the Python packages specified in [requirements.txt](requirements.txt). Git is required by the integration script to record the source commit hash for data provenance.
@@ -37,6 +36,26 @@ python -m pip check
 
 The workflow was successfully tested using Python 3.12, Git 2.45.2, and Snakemake 9.13.7.
 
+
+### API Key Configuration
+
+The data acquisition scripts require API credentials from three government data providers:
+
+- [U.S. Census Bureau API](https://api.census.gov/data/key_signup.html)
+- [Bureau of Labor Statistics API](https://data.bls.gov/registrationEngine/)
+- [Bureau of Economic Analysis API](https://apps.bea.gov/API/signup/)
+
+Obtain and activate the required API keys before running the workflow. Create a file named `api_keys.txt` in the root directory of the project repository using the following format:
+
+```txt
+CENSUS_API_KEY = "YOUR_CENSUS_API_KEY"
+BLS_API_KEY = "YOUR_BLS_API_KEY"
+BEA_API_KEY = "YOUR_BEA_API_KEY"
+```
+
+Replace the placeholders with your own API keys. The file is excluded from version control through [.gitignore](.gitignore) to prevent the disclosure of private credentials.
+
+No modifications to the Python scripts are required.
 
 
 
