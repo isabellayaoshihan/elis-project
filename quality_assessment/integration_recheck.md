@@ -1,14 +1,14 @@
 # County data integration
 
-Source commit: `7d484d8db11254bec6f2fc85e5d6b2194ccf07e8`. Run `python scripts/integrate_cleaned.py` from the repository root (Python, pandas and NumPy required).
+Source commit: `2af5ce136711a305e3da8fb6fd21627f0dba2fb5`. Run `python scripts/integrate_cleaned.py` from the repository root (Python, pandas and NumPy required).
 
-Then run `python scripts/check_integration.py`. This separate check reads the exported CSVs and independently recalculates the predictors from raw BLS JSON and BEA CSV. It also compares all 312 original ACS fields, checks combined-area membership and reconciles the included and excluded county sets. Its result is saved in `integration_verification.json`.
+Then run `python scripts/check_integration.py`. This separate check reads the exported CSVs and independently recalculates the predictors from raw BLS JSON and BEA CSV. It also compares all 492 original ACS fields, checks combined-area membership and reconciles the included and excluded county sets. Its result is saved in `integration_verification.json`.
 
 ## Recheck results
 
 - All three raw-file checksums match the stored records.
 - Rerunning the cleaners reproduces every cleaned-data and crosswalk cell.
-- ACS: 3,144 rows, 312 columns, unique county keys, no missing or negative estimates.
+- ACS: 3,144 rows, 492 columns, unique county keys, no missing or negative estimates.
 - BLS: 31,430 county-year rows; unique keys. Employment plus unemployment equals labor force; published rates reconcile within 0.05 percentage point rounding.
 - BEA: 31,270 geography-year rows; unique keys and missing-GDP flags reconcile. Missing-value codes remain missing, not zero.
 - Integration leaves all raw and cleaned inputs unchanged.

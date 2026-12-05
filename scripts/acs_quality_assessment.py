@@ -11,7 +11,7 @@ RAW_PATH = ROOT / "data/raw/acs_2024_county_full.csv"
 REPORT_PATH = ROOT / "quality_assessment/acs_quality_report.txt"
 CONTROLLED_MOE = "-555555555"
 STATE_CODES = set("01 02 04 05 06 08 09 10 11 12 13 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 44 45 46 47 48 49 50 51 53 54 55 56".split())
-TABLES = ("B01003", "B07001", "B07009", "B08301")
+TABLES = ("B01003", "B07001", "B07009", "B08301", "B06001", "B06009")
 
 
 def load_raw():
@@ -21,8 +21,8 @@ def load_raw():
 def assess(raw):
     estimates = [name for name in raw if name.endswith("E") and name.startswith(TABLES)]
     margins = [name for name in raw if name.endswith("M") and name.startswith(TABLES)]
-    if len(estimates) != 154 or {name[:-1] for name in estimates} != {name[:-1] for name in margins}:
-        raise ValueError("Expected 154 paired estimate/MOE variables; review the input schema.")
+    if len(estimates) != 244 or {name[:-1] for name in estimates} != {name[:-1] for name in margins}:
+        raise ValueError("Expected 244 paired estimate/MOE variables; review the input schema.")
     values = raw[estimates + margins]
     in_scope = raw["state"].isin(STATE_CODES)
     invalid_fips = (

@@ -17,9 +17,11 @@ CSV and SHA-256 file. No API key or new data download is required.
 - acs_cleaning_report.txt contains the cleaning counts and output validation.
 - ../data/processed/acs_2024_county_clean.csv is the county-level cleaned dataset.
 
-The cleaned CSV retains the original 312 columns. It contains 3,144 records
-after excluding 78 Puerto Rico records. All 20,592 original blank cells occur
-in the excluded records. In-scope estimates are complete. The 3,308 controlled
+The cleaned CSV retains all 492 raw columns (six tables: B01003, B07001, B07009,
+B08301, B06001, B06009; the birthplace tables B06001 and B06009 were added in
+December 2026 and the original 312 columns were confirmed byte-identical). It contains 3,144 records
+after excluding 78 Puerto Rico records. All 34,632 original blank cells occur
+in the excluded records. In-scope estimates are complete. The 6,740 controlled
 MOE codes are exported as blank, with their locations recoverable in the raw
 CSV by county_fips and variable. These blanks must be distinguished from
 missing population estimates and must not be filled with zero.
@@ -66,7 +68,7 @@ Completed pre-integration assessment and cleaning of the ACS county extract.
 Verified the recorded checksum, paired estimate/MOE variables, numeric
 formats, county-key uniqueness, and FIPS structure. Excluded Puerto Rico
 according to project scope and exported controlled MOE codes as blank.
-The cleaned file has 3,144 rows and 312 columns, with no missing estimate
+The cleaned file has 3,144 rows and 492 columns, with no missing estimate
 values. Output was reread and compared cell by cell to the expected result.
 Geographic harmonization and a statistical reliability threshold remain
 group decisions for integration.

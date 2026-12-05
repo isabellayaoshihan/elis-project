@@ -144,9 +144,9 @@ def main():
                    'Every GDP endpoint and CAGR checked against raw BEA CSV',
                    'Crosswalk membership, one-row-per-county joins and exclusion sets checked',
                    'Screened CSV matches the eligible subset of the audit CSV'],
-        'output_sha256': {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+        'output_sha256': {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                           for p in sorted((ROOT / 'data/integrated').glob('*.csv'))}}
-    (ROOT / 'quality_assessment/integration_verification.json').write_text(json.dumps(summary, indent=2) + '\n')
+    (ROOT / 'quality_assessment/integration_verification.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(summary, indent=2))
 
 

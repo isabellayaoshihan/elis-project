@@ -39,7 +39,7 @@ def main():
     with tempfile.NamedTemporaryFile(dir=OUTPUT_PATH.parent, suffix=".csv", delete=False) as file:
         temporary = file.name
     try:
-        clean.to_csv(temporary, index=False)
+        clean.to_csv(temporary, index=False, lineterminator="\n")
         reloaded = pd.read_csv(temporary, dtype="string", keep_default_na=False)
         expected = raw.loc[in_scope].copy()
         expected[margins] = expected[margins].replace(CONTROLLED_MOE, "")

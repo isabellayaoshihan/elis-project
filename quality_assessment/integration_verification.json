@@ -1,7 +1,7 @@
 {
   "result": "passed",
   "acs_rows_checked": 3144,
-  "acs_columns_checked": 312,
+  "acs_columns_checked": 492,
   "raw_BLS_rate_observations_checked": 15705,
   "combined_BEA_units_checked": 24,
   "combined_county_members_checked": 53,
@@ -16,8 +16,8 @@
     "Screened CSV matches the eligible subset of the audit CSV"
   ],
   "output_sha256": {
-    "data/integrated/county_join_audit.csv": "0dba6b62c2c5603786b577e52157969e95bf09be05364b2f61783ffd5994d6c2",
-    "data/integrated/county_screened.csv": "80de3b2e9f6bf91efab4903b4830165aa84f59144cceedfe05534547b04ad3fb",
+    "data/integrated/county_join_audit.csv": "fed0da75554e931a4b591b09c3fe599c1cc29e0fd07bf95788cc11c7d4c9caa3",
+    "data/integrated/county_screened.csv": "5c046d18e9c189209d221f792b5f5deee654c109042cf364a6fc242fbe3b3923",
     "data/integrated/integration_exclusions.csv": "1a9e19243754aa9cee5e491eec5c15d26a1a3f6e027b36d75cb9fd21bd1c8055"
   }
 }

@@ -1,2 +1,5 @@
+# Check out text files with LF on every OS so recorded SHA-256 hashes match everywhere.
+* text=auto eol=lf
+
 # Store raw data byte-for-byte so SHA-256 checksums match on every OS.
 data/raw/** -text

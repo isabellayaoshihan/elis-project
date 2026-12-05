@@ -32,7 +32,7 @@ def digest(path):
 
 def main():
     inputs = sorted((ROOT / 'data/raw').glob('*')) + sorted(PROCESSED.glob('*.csv')) + [REVIEW]
-    hashes = {str(p.relative_to(ROOT)): digest(p) for p in inputs if p.is_file()}
+    hashes = {p.relative_to(ROOT).as_posix(): digest(p) for p in inputs if p.is_file()}
     # Verify all stored raw checksums, including BLS (its cleaner only records it).
     for name in ['acs_2024_county_full', 'bea_cagdp1_county', 'bls_laus_2015_2024_annual']:
         suffix = '.json' if name.startswith('bls') else '.csv'
@@ -140,7 +140,7 @@ def main():
     QA.mkdir(parents=True, exist_ok=True)
     for name, frame in [('county_join_audit.csv', joined), ('county_screened.csv', screened),
                         ('integration_exclusions.csv', excluded)]:
-        frame.to_csv(OUT / name, index=False)
+        frame.to_csv(OUT / name, index=False, lineterminator='\n')
         reloaded = pd.read_csv(OUT / name, dtype={'county_fips': str, 'state': str, 'county': str,
                                                 'bea_fips': str}, keep_default_na=True, low_memory=False)
         require(reloaded.county_fips.tolist() == frame.county_fips.tolist(), 'CSV lost FIPS')
@@ -148,12 +148,12 @@ def main():
     manifest = {'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                 'input_sha256': hashes, 'acs_rows': len(acs), 'bls_rows': len(bls), 'bea_rows': len(bea),
                 'screened_rows': len(screened), 'held_out_rows': len(excluded), 'reason_counts_overlap': counts}
-    (QA / 'integration_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+    (QA / 'integration_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     report = f'''# County data integration
 
 Source commit: `{manifest['source_commit']}`. Run `python scripts/integrate_cleaned.py` from the repository root (Python, pandas and NumPy required).
 
-Then run `python scripts/check_integration.py`. This separate check reads the exported CSVs and independently recalculates the predictors from raw BLS JSON and BEA CSV. It also compares all 312 original ACS fields, checks combined-area membership and reconciles the included and excluded county sets. Its result is saved in `integration_verification.json`.
+Then run `python scripts/check_integration.py`. This separate check reads the exported CSVs and independently recalculates the predictors from raw BLS JSON and BEA CSV. It also compares all {len(acs.columns)} original ACS fields, checks combined-area membership and reconciles the included and excluded county sets. Its result is saved in `integration_verification.json`.
 
 ## Recheck results
 
@@ -203,7 +203,7 @@ ACS MOEs are retained, including unavailable MOEs. No small-county or statistica
 - [Census 2015 name/code changes](https://www.census.gov/programs-surveys/acs/technical-documentation/table-and-geography-changes/2015/geography-changes.html)
 - [BEA 2024 release and Connecticut geography change](https://www.bea.gov/news/2026/gross-domestic-product-county-and-personal-income-county-2024)
 '''
-    (QA / 'integration_recheck.md').write_text(report)
+    (QA / 'integration_recheck.md').write_text(report, encoding='utf-8')
     print(json.dumps({k: v for k, v in manifest.items() if k != 'input_sha256'}, indent=2))
 
 

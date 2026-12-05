@@ -2,10 +2,10 @@ ACS cleaning and post-cleaning validation
 Input rows: 3222
 Excluded Puerto Rico rows: 78
 Output rows: 3144
-Output columns: 312
-Controlled MOE cells exported as blank: 3308
+Output columns: 492
+Controlled MOE cells exported as blank: 6740
 Remaining blank estimate cells: 0
-Blank MOE cells: 3308
+Blank MOE cells: 6740
 Round-trip comparison against every expected output cell: PASS
 County FIPS uniqueness and format: PASS
 Raw checksum validation: PASS

@@ -1,13 +1,13 @@
 {
-  "source_commit": "7d484d8db11254bec6f2fc85e5d6b2194ccf07e8",
+  "source_commit": "2af5ce136711a305e3da8fb6fd21627f0dba2fb5",
   "input_sha256": {
-    "data/raw/acs_2024_county_full.csv": "a1ec18a9ea7d190d54874415115e273145da399d69676bf93ad754b74a5a33b4",
-    "data/raw/acs_2024_county_full.sha256": "83b95201d72430cb6e0e3f3451223814771ebaa1055711528a00fbec410980f1",
+    "data/raw/acs_2024_county_full.csv": "60f3a9f0e44976082acf1b21218c2fd81bdfc4648e60a1dcd4262268d2ac8c4b",
+    "data/raw/acs_2024_county_full.sha256": "5f745d47f4ee6e7467d83ec300b2cbfd1e143ce592865535f63734c91bef1d43",
     "data/raw/bea_cagdp1_county.csv": "19d6fcbaa0b104c26b1b7ad346107a90afaeae2151680545e5a43f281d38c197",
     "data/raw/bea_cagdp1_county.sha256": "8a4a2261621aa2992b528ad43f3f572cedb2fd50ada31ffa59e9cefdda9916e0",
     "data/raw/bls_laus_2015_2024_annual.json": "df53e8ec6fa5e32cc0c138fa4a5305bb438ae2cf4486f42c2dd536eee076c26e",
     "data/raw/bls_laus_2015_2024_annual.sha256": "5477adedcbaee6f8a6096aee045782a171799295056d9d2171c5aa46d040a6b2",
-    "data/processed/acs_2024_county_clean.csv": "0ae22c97012e2f365adf8b99d80a3dd50f614259e95ea6878a967c071992df2e",
+    "data/processed/acs_2024_county_clean.csv": "ddc6c0255a74d7cb1d72abdcc84f79e06ea49e71df789b3b7b9385c94cfaa7ca",
     "data/processed/bea_cagdp1_clean.csv": "5843377666a05599cc31a1b07c980bba6b21348c68f2d7164d01adb20142d017",
     "data/processed/bea_fips_crosswalk.csv": "6bd9d4b04432e97bb7211690feb1203311cb78b1794191b97175d286846ab85b",
     "data/processed/bls_laus_clean.csv": "6246e7d0f100894f3af1c6d1757674abd319224cdd652b3f9527f8a53404b94e",

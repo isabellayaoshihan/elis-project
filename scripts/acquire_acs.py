@@ -32,7 +32,9 @@ TABLES = [
     "B01003",  # Total population
     "B07001",  # Geographical mobility by age
     "B07009",  # Geographical mobility by education
-    "B08301"   # Means of transportation to work
+    "B08301",  # Means of transportation to work
+    "B06001",  # Place of birth by age in the United States
+    "B06009"   # Place of birth by educational attainment in the United States
 ]
 
 OUTPUT_PATH = "data/raw/acs_2024_county_full.csv"
@@ -190,7 +192,8 @@ os.makedirs("data/raw", exist_ok=True)
 
 merged.to_csv(
     OUTPUT_PATH,
-    index=False
+    index=False,
+    lineterminator="\n"  # same bytes, and so the same checksum, on every OS
 )
 
 # 7. Generate SHA-256 Checksum
@@ -202,7 +205,7 @@ with open(OUTPUT_PATH, "rb") as f:
 
 checksum = sha256.hexdigest()
 
-with open(CHECKSUM_PATH, "w") as f:
+with open(CHECKSUM_PATH, "w", newline="\n") as f:
     f.write(checksum + "\n")
 
 
