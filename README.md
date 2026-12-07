@@ -364,9 +364,10 @@ The main analytical findings remained consistent. However, the p-value for GDP g
 
 The input datasets, corresponding checksums, and analytical outputs committed to the repository preserve the data versions used in the reported findings.
 
+
 ### Expected Outputs
 
-After running either option, the following files should be present: the cleaned files in `data/processed/`, the three tables in `data/integrated/`, [`integration_verification.json`](quality_assessment/integration_verification.json) with `"result": "passed"`, [`excluded_vs_retained.csv`](quality_assessment/excluded_vs_retained.csv), the result tables and [`analysis_summary.md`](results/analysis_summary.md) in `results/`, and four figures in [`results/figures/`](results/figures/).
+After running either option, the following files should be present: the cleaned files in [`data/processed/`](data/processed/), the three tables in [`data/integrated/`](data/integrated/), [`integration_verification.json`](quality_assessment/integration_verification.json) with `"result": "passed"`, [`excluded_vs_retained.csv`](quality_assessment/excluded_vs_retained.csv), the result tables and [`analysis_summary.md`](results/analysis_summary.md) in [`results/`](results/), and four figures in [`results/figures/`](results/figures/).
 
 
 ## Licenses and Metadata
