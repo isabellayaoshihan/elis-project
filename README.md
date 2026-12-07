@@ -368,13 +368,17 @@ The input datasets, corresponding checksums, and analytical outputs committed to
 
 After running either option, the following files should be present: the cleaned files in `data/processed/`, the three tables in `data/integrated/`, [`integration_verification.json`](quality_assessment/integration_verification.json) with `"result": "passed"`, [`excluded_vs_retained.csv`](quality_assessment/excluded_vs_retained.csv), the result tables and [`analysis_summary.md`](results/analysis_summary.md) in `results/`, and four figures in [`results/figures/`](results/figures/).
 
+
 ## Licenses and Metadata
 
 - **Code:** The scripts and the Snakefile are released under the [MIT License](LICENSE).
 - **Derived data and results:** The files in `data/processed/`, `data/integrated/`, `quality_assessment/`, and `results/` are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Source data:** The ACS, LAUS, and CAGDP1 data are U.S. government works in the public domain. This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau. This project is not endorsed by BLS or BEA.
+- **Data licensing:** Detailed licensing and attribution information is provided in [`data_licensing.md`](docs/data_licensing.md).
 - **Metadata:** [`metadata.json`](metadata.json) describes the project in DCAT (JSON-LD) format, including the title, description, identifier, keywords, license, and contact point.
-- **Data dictionary:** [`data_dictionary.md`](data_dictionary.md) defines every column in the cleaned, integrated, and analysis files.
+- **Data dictionary:** [`data_dictionary.md`](data_dictionary.md) defines every column in the cleaned, integrated, and analysis files. Supporting machine-readable CSV dictionaries are available in the [`docs/`](docs/) directory.
+- **Metadata validation:** The validation procedures and results are documented in [`metadata_validation.md`](docs/metadata_validation.md).
+
 
 ## AI Use Disclosure
 
