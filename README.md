@@ -4,9 +4,9 @@ IS 477 course project, Fall 2026, University of Illinois Urbana-Champaign
 
 ## Contributors
 
-- **Isabella Yao** ([@isabellayaoshihan](https://github.com/isabellayaoshihan)): data collection and acquisition for ACS and BLS (Module 4), storage and organization (Module 2), BLS quality assessment and cleaning (Modules 10 to 12), Snakemake workflow, software dependencies, and environment setup instructions (Modules 13 and 14)
-- **Eric Shi** ([@HongyouEric](https://github.com/HongyouEric)): ACS quality assessment and cleaning (Modules 10 to 12), county geography review, data integration, and integration verification (Modules 7 and 8)
-- **Susu Tran** ([@susutran](https://github.com/susutran)): BEA acquisition, quality assessment, cleaning, and BEA to county crosswalk (Modules 4 and 10 to 12), data lifecycle mapping and ethics review (Modules 1 and 3), ACS place of birth extension, analysis, and visualization
+- **Isabella Yao** ([@isabellayaoshihan](https://github.com/isabellayaoshihan)): data collection and acquisition for ACS and BLS (Module 4), storage and organization (Module 2), BLS quality assessment and cleaning (Modules 10 to 12), Snakemake workflow, software dependencies, and environment setup instructions (Modules 13 and 14), workflow testing, repository documentation reorganization, and file path consistency verification.
+- **Eric Shi** ([@HongyouEric](https://github.com/HongyouEric)): ACS quality assessment and cleaning (Modules 10 to 12), county geography review, data integration, and integration verification (Modules 7 and 8), machine-readable descriptive metadata, data dictionaries, metadata validation, and data licensing documentation (Modules 3 and 15).
+- **Susu Tran** ([@susutran](https://github.com/susutran)): BEA acquisition, quality assessment, cleaning, and BEA to county crosswalk (Modules 4 and 10 to 12), data lifecycle mapping and ethics review (Modules 1 and 3), ACS place of birth extension, nalysis, visualization, and analysis findings handoff documentation.
 - **Lyric Li** ([@ZehuiLi123](https://github.com/ZehuiLi123)): project plan revision based on Milestone 2 feedback, interim status report, comparison of excluded and retained counties after integration (Module 10), metadata, data dictionary, and licensing (Modules 3 and 15), and this final report
 
 ## Summary
