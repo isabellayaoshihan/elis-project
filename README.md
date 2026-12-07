@@ -68,7 +68,7 @@ LAUS provides monthly and annual labor force estimates for U.S. counties. The ac
 
 ### BEA County GDP (CAGDP1)
 
-CAGDP1 is the BEA table that reports GDP for counties and metropolitan areas. The acquisition script [`acquire_bea.py`](scripts/acquire_bea.py) retrieves two measures from the BEA API (`https://apps.bea.gov/api/data`, Regional dataset) for every county and year from 2015 to 2024: real GDP in thousands of chained 2017 dollars (LineCode 1) and current-dollar GDP in thousands of dollars (LineCode 3). We use real GDP so that price changes are not counted as economic growth, and we calculate the compound annual growth rate from 2015 to 2019 as the second predictor for RQ1. Most of the 3,127 geographies are single counties. BEA also reports 24 combined units, 23 in Virginia and one in Hawaii, and reports both the eight old Connecticut counties and the nine new planning regions.
+CAGDP1 is the BEA table that reports GDP for counties and metropolitan areas. The acquisition script [`acquire_bea.py`](scripts/acquire_bea.py) retrieves two measures from the [BEA API](https://apps.bea.gov/API/) (`https://apps.bea.gov/api/data`, Regional dataset) for every county and year from 2015 to 2024: real GDP in thousands of chained 2017 dollars (LineCode 1) and current-dollar GDP in thousands of dollars (LineCode 3). We use real GDP so that price changes are not counted as economic growth, and we calculate the compound annual growth rate from 2015 to 2019 as the second predictor for RQ1. Most of the 3,127 geographies are single counties. BEA also reports 24 combined units, 23 in Virginia and one in Hawaii, and reports both the eight old Connecticut counties and the nine new planning regions.
 
 ### Integrated Dataset
 
