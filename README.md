@@ -262,6 +262,7 @@ quality_assessment/   quality, cleaning, and integration reports and the county 
 results/              analysis tables, summary, and figures/
 scripts/              one script for each step
 Snakefile             workflow from acquisition to figures
+docs/                 Data dictionaries, data licensing, metadata validation, and analysis handoff documentation
 ```
 
 Scripts are named by data source and step (for example, `acquire_acs.py`, `acs_quality_assessment.py`, and `acs_clean.py`), so each output can be traced to the script that created it. All paths are relative to the repository root.
