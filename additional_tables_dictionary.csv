@@ -1,0 +1,74 @@
+file,variable,type,unit,description
+data/processed/bls_laus_clean.csv,fips,string,identifier,"County FIPS, retain leading zeros"
+data/processed/bls_laus_clean.csv,year,integer,year,Annual observation year
+data/processed/bls_laus_clean.csv,unemployment_rate,number,percent,Published annual unemployment rate
+data/processed/bls_laus_clean.csv,unemployed,number,persons,Annual unemployed count
+data/processed/bls_laus_clean.csv,employed,number,persons,Annual employed count
+data/processed/bls_laus_clean.csv,labor_force,number,persons,Annual civilian labor force count
+data/processed/bea_cagdp1_clean.csv,bea_fips,string,identifier,BEA reporting geography code
+data/processed/bea_cagdp1_clean.csv,geo_name,string,text,BEA reporting geography name
+data/processed/bea_cagdp1_clean.csv,year,integer,year,Annual observation year
+data/processed/bea_cagdp1_clean.csv,real_gdp_k_2017usd,number,thousand chained 2017 USD,Real GDP
+data/processed/bea_cagdp1_clean.csv,current_gdp_k_usd,number,thousand current USD,Nominal GDP
+data/processed/bea_cagdp1_clean.csv,real_gdp_missing,boolean,flag,Real GDP is missing after cleaning
+data/processed/bea_cagdp1_clean.csv,bea_footnoted,boolean,flag,BEA geography footnote indicator
+data/processed/bea_fips_crosswalk.csv,bea_fips,string,identifier,BEA reporting geography code
+data/processed/bea_fips_crosswalk.csv,county_fips,string,identifier,Corresponding ACS county FIPS
+data/processed/bea_fips_crosswalk.csv,match_type,string,category,Type of geographic match
+data/processed/bea_fips_crosswalk.csv,geo_name,string,text,BEA geography name
+data/processed/bea_fips_crosswalk.csv,county_name,string,text,ACS county name
+data/processed/bea_fips_crosswalk.csv,n_counties_in_unit,integer,count,Number of ACS counties represented by BEA unit
+data/integrated/integration_exclusions.csv,county_fips,string,identifier,Five-digit county FIPS (state + county)
+data/integrated/integration_exclusions.csv,NAME,string,identifier,County and state name
+data/integrated/integration_exclusions.csv,bea_fips,string,identifier,BEA reporting geography code
+data/integrated/integration_exclusions.csv,match_type,string,category,Crosswalk match status
+data/integrated/integration_exclusions.csv,bls_years_2015_2019,integer,years,Number of nonmissing annual unemployment rates in 2015–2019
+data/integrated/integration_exclusions.csv,bea_footnoted,boolean,flag,Geography footnote indicator
+data/integrated/integration_exclusions.csv,exclusion_reasons,string,text,Semicolon-separated screening failure reasons
+results/rq1_correlations.csv,predictor,string,variable name,Predictor used in correlation with interstate in-migration rate
+results/rq1_correlations.csv,pearson_r_pop_weighted,number,ratio,Pearson correlation weighted by county population
+results/rq1_correlations.csv,spearman_rho_unweighted,number,ratio,Unweighted Spearman rank correlation
+results/rq1_correlations.csv,spearman_p_value,number,probability,Spearman test p-value
+results/rq1_correlations.csv,n,integer,counties,Number of screened counties
+results/rq1_rq3_models.csv,model,string,text,Regression specification label
+results/rq1_rq3_models.csv,question,string,category,Research question identifier
+results/rq1_rq3_models.csv,sample,string,text,Sample restriction description
+results/rq1_rq3_models.csv,weighted,boolean,flag,"True for population-weighted WLS, false for OLS"
+results/rq1_rq3_models.csv,term,string,text,"Model term, including intercept or interaction"
+results/rq1_rq3_models.csv,coef,number,model-dependent,Estimated regression coefficient; slopes depend on predictor units
+results/rq1_rq3_models.csv,std_err_hc1,number,model-dependent,HC1 robust standard error of coefficient
+results/rq1_rq3_models.csv,p_value,number,probability,Two-sided coefficient test p-value
+results/rq1_rq3_models.csv,ci_low,number,model-dependent,Lower bound of 95% coefficient confidence interval
+results/rq1_rq3_models.csv,ci_high,number,model-dependent,Upper bound of 95% coefficient confidence interval
+results/rq1_rq3_models.csv,n,integer,counties,Number of model observations
+results/rq1_rq3_models.csv,r_squared,number,ratio,Model R-squared
+results/rq2_education_age.csv,dimension,string,category,Education or age universe
+results/rq2_education_age.csv,group,string,category,Education level or age band
+results/rq2_education_age.csv,nonmovers,integer,persons,Pooled estimated count in reference group
+results/rq2_education_age.csv,interstate_inmigrants,integer,persons,Pooled estimated count in comparison group
+results/rq2_education_age.csv,nonmovers_pct,number,percent,Reference group composition within dimension
+results/rq2_education_age.csv,interstate_inmigrants_pct,number,percent,Comparison group composition within dimension
+results/rq2_education_age.csv,difference_pct_points,number,percentage points,Comparison percentage minus reference percentage
+results/rq2_birthplace_composition.csv,dimension,string,category,Education or age universe
+results/rq2_birthplace_composition.csv,group,string,category,Education level or age band
+results/rq2_birthplace_composition.csv,born_in_state,integer,persons,Pooled estimated count in reference group
+results/rq2_birthplace_composition.csv,born_other_state,integer,persons,Pooled estimated count in comparison group
+results/rq2_birthplace_composition.csv,born_in_state_pct,number,percent,Reference group composition within dimension
+results/rq2_birthplace_composition.csv,born_other_state_pct,number,percent,Comparison group composition within dimension
+results/rq2_birthplace_composition.csv,difference_pct_points,number,percentage points,Comparison percentage minus reference percentage
+results/rq2_county_differences.csv,contrast,string,text,Comparison between recent or birthplace groups
+results/rq2_county_differences.csv,measure,string,text,Education or age share compared
+results/rq2_county_differences.csv,sample,string,text,County eligibility restriction
+results/rq2_county_differences.csv,n_counties,integer,counties,Counties with both shares available
+results/rq2_county_differences.csv,median_group,number,percent,Median county share in comparison group
+results/rq2_county_differences.csv,median_reference,number,percent,Median county share in reference group
+results/rq2_county_differences.csv,median_difference_pct_points,number,percentage points,Median of within-county paired differences
+results/rq2_county_differences.csv,share_counties_group_higher,number,percent,Share of paired counties with positive difference
+results/rq2_county_differences.csv,wilcoxon_p_value,number,probability,Wilcoxon signed-rank test p-value
+quality_assessment/county_geography_review.csv,county_fips,string,identifier,ACS county identifier
+quality_assessment/county_geography_review.csv,county_name,string,text,ACS county name
+quality_assessment/county_geography_review.csv,bea_fips,string,identifier,BEA reporting geography identifier
+quality_assessment/county_geography_review.csv,decision,string,category,Geography screening decision
+quality_assessment/county_geography_review.csv,reason,string,text,Reason for review decision
+quality_assessment/county_geography_review.csv,source_url,string,URL,Official supporting source
+quality_assessment/county_geography_review.csv,review_date,string,ISO date,Date of geography review
