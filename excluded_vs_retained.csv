@@ -1,0 +1,3 @@
+group,counties,population,population_share_pct,population_1plus,interstate_inmigrants,interstate_inmigration_rate_pct,population_25plus,bachelors_or_higher,bachelors_or_higher_pct,workers_16plus,worked_from_home,work_from_home_pct
+Retained,3080,327553588,97.7998160703,324144850,7370153,2.2737220721,225711126,80131365,35.5017346376,155452745,23403021,15.0547492744
+Excluded,64,7368911,2.2001839297,7295135,207247,2.8408932802,5096177,2231851,43.7946130992,3661349,639468,17.4653659075
