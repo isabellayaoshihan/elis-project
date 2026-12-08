@@ -98,7 +98,7 @@ Within the 50 states and the District of Columbia, the ACS has no missing estima
 
 ### Timeliness
 
-The three datasets were released between 2025 and early 2026 and are the most recent versions available. The ACS combines responses from 2020 to 2024, while LAUS and BEA report single years. We measure both predictors over 2015 to 2019 so that they come before the outcome period. The work from home share comes from the same 2020 to 2024 survey as the outcome, so RQ3 treats it as a characteristic measured at the same time. The agencies also revise past estimates. When the data were downloaded again on December 5, 2026, some BEA GDP values had changed. The main findings did not change, but the p-value for GDP growth in the unweighted robustness model changed from 0.034 to 0.055. The raw files and checksums committed to the repository preserve the version of the data used for the reported results.
+The three datasets were released between 2025 and early 2026 and are the most recent versions available. The ACS combines responses from 2020 to 2024, while LAUS and BEA report single years. We measure both predictors over 2015 to 2019 so that they come before the outcome period. The work from home share comes from the same 2020 to 2024 survey as the outcome, so RQ3 treats it as a characteristic measured at the same time. The agencies also revise past estimates. When the data were downloaded again on December 7, 2026, some BEA GDP values had changed. The main findings did not change, but the p-value for GDP growth in the unweighted robustness model changed from 0.034 to 0.055. The raw files and checksums committed to the repository preserve the version of the data used for the reported results.
 
 ### Consistency
 
@@ -106,7 +106,13 @@ All three datasets use five-digit FIPS codes, but the same code does not always 
 
 ### After Integration
 
-The integrated table keeps all 3,144 ACS counties with one row each, and 64 counties are excluded with recorded reasons. The verification script [`check_integration.py`](scripts/check_integration.py) recalculates every unemployment average from the raw BLS file (15,705 rates) and every GDP value and growth rate from the raw BEA file. It also compares all 492 ACS columns with the raw data and checks the 24 combined units and their 53 member counties. All checks passed. We then compared the excluded and retained counties:
+The integrated dataset was evaluated across four quality dimensions:
+
+- **Accuracy:** All 492 ACS columns were checked against the raw data, and the unemployment averages and GDP growth rates were independently recalculated from their original sources.
+- **Completeness:** The audit table retains all 3,144 in-scope ACS counties. The final analysis includes 3,080 counties, covering 97.8% of the study population, with documented reasons for all 64 exclusions.
+- **Timeliness:** The integrated dataset preserves the intended temporal relationship between the 2015–2019 economic predictors and the 2020–2024 ACS migration outcomes.
+- **Consistency:** Five-digit county FIPS codes, geographic definitions, crosswalk membership, unique county identifiers, and the consistency between the audit and screened datasets were verified.
+  
 
 | Group | Counties | Share of population | In-migration rate (population weighted) | Bachelor's or higher | Work from home |
 |---|---|---|---|---|---|
@@ -240,7 +246,7 @@ About a quarter of the counties have large sampling error in the in-migrant esti
 
 ### API Limits and Data Revisions
 
-The BLS API accepts only 50 series per request, so the acquisition requires 258 requests with short pauses between them. Each API also requires a personal key. When the data were downloaded again on December 5, BEA had revised some GDP values, which changed one robustness p-value. To address this, we committed the raw data and checksums so that the reported results can be reproduced without downloading the data again.
+The BLS API accepts only 50 series per request, so the acquisition requires 258 requests with short pauses between them. Each API also requires a personal key. When the data were downloaded again on December 7, BEA had revised some GDP values, which changed one robustness p-value. To address this, we committed the raw data and checksums so that the reported results can be reproduced without downloading the data again.
 
 ### Changes to the Input Data Late in the Project
 
