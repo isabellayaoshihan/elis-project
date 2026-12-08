@@ -1,3 +1,4 @@
+
 {
   "@context": {
     "dcat": "http://www.w3.org/ns/dcat#",
@@ -35,7 +36,7 @@
   "@id": "https://github.com/isabellayaoshihan/elis-project#analysis-dataset",
   "@type": "dcat:Dataset",
   "title": "County Economic Conditions and Interstate Migration",
-  "description": "County-level integration of pre-pandemic unemployment and real GDP growth (2015–2019) with pooled ACS 2020–2024 migration, education, age, birthplace and work-from-home estimates. The screened analysis snapshot contains 3,080 counties, one record per county. Economic predictors cover 2015–2019; ACS covers 2020–2024 and measures mobility one year before each response. Documentation is tied to the committed data snapshot, not a new API download. CC BY 4.0 applies only to rights held by the project contributors; underlying government statistics remain public domain.",
+  "description": "This county-level dataset links average unemployment and real GDP growth in 2015–2019 to the 2020–2024 ACS five-year estimates of interstate mobility, age, education, birthplace and working from home. The analytical sample includes 3,080 counties and county equivalents. ACS mobility estimates refer to residence one year before the survey response. This metadata describes archived, committed files, not a subsequent download from government APIs. CC BY 4.0 applies to contributor-held rights; the underlying U.S. government statistics remain in the public domain.",
   "identifier": "https://github.com/isabellayaoshihan/elis-project#analysis-dataset",
   "keyword": [
     "interstate migration",
@@ -78,7 +79,7 @@
     }
   ],
   "landingPage": "https://github.com/isabellayaoshihan/elis-project",
-  "dcat:version": "da12766531d4f60563a423ed08ccc39a35b7f02d",
+  "dcat:version": "af4db889fff6e7a878bb07075e6211d60241c1b3",
   "dct:language": {
     "@id": "http://id.loc.gov/vocabulary/iso639-1/en"
   },
@@ -98,11 +99,11 @@
   },
   "dct:spatial": {
     "@type": "dct:Location",
-    "dct:description": "50 states and District of Columbia; 3,080 screened counties and county equivalents; Puerto Rico excluded."
+    "dct:description": "The 50 U.S. states and District of Columbia; 3,080 screened county equivalents; Puerto Rico is outside the study scope."
   },
   "dct:rights": {
     "@type": "dct:RightsStatement",
-    "dct:description": "CC BY 4.0 applies only to rights held by project contributors; underlying U.S. government statistical data remain public domain. See https://github.com/isabellayaoshihan/elis-project/blob/main/docs/data_licensing.md."
+    "dct:description": "The CC BY 4.0 license covers only rights held by the project contributors. The underlying U.S. government statistics are public-domain material. Licensing details: https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/docs/data_licensing.md."
   },
   "dct:source": [
     {
@@ -125,14 +126,14 @@
     {
       "@type": "dcat:Distribution",
       "title": "County analysis dataset",
-      "description": "3,080 county rows, 22 variables.",
-      "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/da12766531d4f60563a423ed08ccc39a35b7f02d/results/analysis_dataset.csv",
-      "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/da12766531d4f60563a423ed08ccc39a35b7f02d/results/analysis_dataset.csv",
+      "description": "3,080 county records and 22 columns.",
+      "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/results/analysis_dataset.csv",
+      "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/af4db889fff6e7a878bb07075e6211d60241c1b3/results/analysis_dataset.csv",
       "mediaType": "https://www.iana.org/assignments/media-types/text/csv",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "dct:rights": {
         "@type": "dct:RightsStatement",
-        "dct:description": "CC BY 4.0 applies only to rights held by project contributors; underlying U.S. government statistical data remain public domain. See https://github.com/isabellayaoshihan/elis-project/blob/main/docs/data_licensing.md."
+        "dct:description": "The CC BY 4.0 license covers only rights held by the project contributors. The underlying U.S. government statistics are public-domain material. Licensing details: https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/docs/data_licensing.md."
       }
     }
   ],
@@ -141,19 +142,19 @@
       "@id": "https://github.com/isabellayaoshihan/elis-project#data/integrated/county_screened.csv",
       "@type": "dcat:Dataset",
       "title": "Screened integrated county dataset",
-      "description": "3,080 county rows, 504 fields.",
+      "description": "3,080 eligible county records and 504 columns.",
       "distribution": [
         {
           "@type": "dcat:Distribution",
           "title": "Screened integrated county dataset",
-          "description": "3,080 county rows, 504 fields.",
-          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/da12766531d4f60563a423ed08ccc39a35b7f02d/data/integrated/county_screened.csv",
-          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/da12766531d4f60563a423ed08ccc39a35b7f02d/data/integrated/county_screened.csv",
+          "description": "3,080 eligible county records and 504 columns.",
+          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/data/integrated/county_screened.csv",
+          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/af4db889fff6e7a878bb07075e6211d60241c1b3/data/integrated/county_screened.csv",
           "mediaType": "https://www.iana.org/assignments/media-types/text/csv",
           "license": "https://creativecommons.org/licenses/by/4.0/",
           "dct:rights": {
             "@type": "dct:RightsStatement",
-            "dct:description": "CC BY 4.0 applies only to rights held by project contributors; underlying U.S. government statistical data remain public domain. See https://github.com/isabellayaoshihan/elis-project/blob/main/docs/data_licensing.md."
+            "dct:description": "The CC BY 4.0 license covers only rights held by the project contributors. The underlying U.S. government statistics are public-domain material. Licensing details: https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/docs/data_licensing.md."
           }
         }
       ]
@@ -162,19 +163,19 @@
       "@id": "https://github.com/isabellayaoshihan/elis-project#data/integrated/county_join_audit.csv",
       "@type": "dcat:Dataset",
       "title": "County join audit",
-      "description": "3,144 county rows, 504 fields; includes screening decisions.",
+      "description": "3,144 county records and 504 columns, including eligibility decisions.",
       "distribution": [
         {
           "@type": "dcat:Distribution",
           "title": "County join audit",
-          "description": "3,144 county rows, 504 fields; includes screening decisions.",
-          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/da12766531d4f60563a423ed08ccc39a35b7f02d/data/integrated/county_join_audit.csv",
-          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/da12766531d4f60563a423ed08ccc39a35b7f02d/data/integrated/county_join_audit.csv",
+          "description": "3,144 county records and 504 columns, including eligibility decisions.",
+          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/data/integrated/county_join_audit.csv",
+          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/af4db889fff6e7a878bb07075e6211d60241c1b3/data/integrated/county_join_audit.csv",
           "mediaType": "https://www.iana.org/assignments/media-types/text/csv",
           "license": "https://creativecommons.org/licenses/by/4.0/",
           "dct:rights": {
             "@type": "dct:RightsStatement",
-            "dct:description": "CC BY 4.0 applies only to rights held by project contributors; underlying U.S. government statistical data remain public domain. See https://github.com/isabellayaoshihan/elis-project/blob/main/docs/data_licensing.md."
+            "dct:description": "The CC BY 4.0 license covers only rights held by the project contributors. The underlying U.S. government statistics are public-domain material. Licensing details: https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/docs/data_licensing.md."
           }
         }
       ]
@@ -183,19 +184,19 @@
       "@id": "https://github.com/isabellayaoshihan/elis-project#data/integrated/integration_exclusions.csv",
       "@type": "dcat:Dataset",
       "title": "County exclusions",
-      "description": "64 counties with recorded reasons.",
+      "description": "64 excluded counties with documented reasons.",
       "distribution": [
         {
           "@type": "dcat:Distribution",
           "title": "County exclusions",
-          "description": "64 counties with recorded reasons.",
-          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/da12766531d4f60563a423ed08ccc39a35b7f02d/data/integrated/integration_exclusions.csv",
-          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/da12766531d4f60563a423ed08ccc39a35b7f02d/data/integrated/integration_exclusions.csv",
+          "description": "64 excluded counties with documented reasons.",
+          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/data/integrated/integration_exclusions.csv",
+          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/af4db889fff6e7a878bb07075e6211d60241c1b3/data/integrated/integration_exclusions.csv",
           "mediaType": "https://www.iana.org/assignments/media-types/text/csv",
           "license": "https://creativecommons.org/licenses/by/4.0/",
           "dct:rights": {
             "@type": "dct:RightsStatement",
-            "dct:description": "CC BY 4.0 applies only to rights held by project contributors; underlying U.S. government statistical data remain public domain. See https://github.com/isabellayaoshihan/elis-project/blob/main/docs/data_licensing.md."
+            "dct:description": "The CC BY 4.0 license covers only rights held by the project contributors. The underlying U.S. government statistics are public-domain material. Licensing details: https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/docs/data_licensing.md."
           }
         }
       ]
@@ -204,19 +205,19 @@
       "@id": "https://github.com/isabellayaoshihan/elis-project#data/processed/acs_2024_county_clean.csv",
       "@type": "dcat:Dataset",
       "title": "Clean ACS",
-      "description": "3,144 county rows, 492 fields.",
+      "description": "3,144 county records and 492 columns.",
       "distribution": [
         {
           "@type": "dcat:Distribution",
           "title": "Clean ACS",
-          "description": "3,144 county rows, 492 fields.",
-          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/da12766531d4f60563a423ed08ccc39a35b7f02d/data/processed/acs_2024_county_clean.csv",
-          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/da12766531d4f60563a423ed08ccc39a35b7f02d/data/processed/acs_2024_county_clean.csv",
+          "description": "3,144 county records and 492 columns.",
+          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/data/processed/acs_2024_county_clean.csv",
+          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/af4db889fff6e7a878bb07075e6211d60241c1b3/data/processed/acs_2024_county_clean.csv",
           "mediaType": "https://www.iana.org/assignments/media-types/text/csv",
           "license": "https://creativecommons.org/licenses/by/4.0/",
           "dct:rights": {
             "@type": "dct:RightsStatement",
-            "dct:description": "CC BY 4.0 applies only to rights held by project contributors; underlying U.S. government statistical data remain public domain. See https://github.com/isabellayaoshihan/elis-project/blob/main/docs/data_licensing.md."
+            "dct:description": "The CC BY 4.0 license covers only rights held by the project contributors. The underlying U.S. government statistics are public-domain material. Licensing details: https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/docs/data_licensing.md."
           }
         }
       ]
@@ -225,19 +226,19 @@
       "@id": "https://github.com/isabellayaoshihan/elis-project#data/processed/bls_laus_clean.csv",
       "@type": "dcat:Dataset",
       "title": "Clean LAUS",
-      "description": "31,430 county-year rows.",
+      "description": "31,430 county-year records.",
       "distribution": [
         {
           "@type": "dcat:Distribution",
           "title": "Clean LAUS",
-          "description": "31,430 county-year rows.",
-          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/da12766531d4f60563a423ed08ccc39a35b7f02d/data/processed/bls_laus_clean.csv",
-          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/da12766531d4f60563a423ed08ccc39a35b7f02d/data/processed/bls_laus_clean.csv",
+          "description": "31,430 county-year records.",
+          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/data/processed/bls_laus_clean.csv",
+          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/af4db889fff6e7a878bb07075e6211d60241c1b3/data/processed/bls_laus_clean.csv",
           "mediaType": "https://www.iana.org/assignments/media-types/text/csv",
           "license": "https://creativecommons.org/licenses/by/4.0/",
           "dct:rights": {
             "@type": "dct:RightsStatement",
-            "dct:description": "CC BY 4.0 applies only to rights held by project contributors; underlying U.S. government statistical data remain public domain. See https://github.com/isabellayaoshihan/elis-project/blob/main/docs/data_licensing.md."
+            "dct:description": "The CC BY 4.0 license covers only rights held by the project contributors. The underlying U.S. government statistics are public-domain material. Licensing details: https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/docs/data_licensing.md."
           }
         }
       ]
@@ -246,19 +247,19 @@
       "@id": "https://github.com/isabellayaoshihan/elis-project#data/processed/bea_cagdp1_clean.csv",
       "@type": "dcat:Dataset",
       "title": "Clean BEA",
-      "description": "31,270 geography-year rows.",
+      "description": "31,270 geography-year records.",
       "distribution": [
         {
           "@type": "dcat:Distribution",
           "title": "Clean BEA",
-          "description": "31,270 geography-year rows.",
-          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/da12766531d4f60563a423ed08ccc39a35b7f02d/data/processed/bea_cagdp1_clean.csv",
-          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/da12766531d4f60563a423ed08ccc39a35b7f02d/data/processed/bea_cagdp1_clean.csv",
+          "description": "31,270 geography-year records.",
+          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/data/processed/bea_cagdp1_clean.csv",
+          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/af4db889fff6e7a878bb07075e6211d60241c1b3/data/processed/bea_cagdp1_clean.csv",
           "mediaType": "https://www.iana.org/assignments/media-types/text/csv",
           "license": "https://creativecommons.org/licenses/by/4.0/",
           "dct:rights": {
             "@type": "dct:RightsStatement",
-            "dct:description": "CC BY 4.0 applies only to rights held by project contributors; underlying U.S. government statistical data remain public domain. See https://github.com/isabellayaoshihan/elis-project/blob/main/docs/data_licensing.md."
+            "dct:description": "The CC BY 4.0 license covers only rights held by the project contributors. The underlying U.S. government statistics are public-domain material. Licensing details: https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/docs/data_licensing.md."
           }
         }
       ]
@@ -267,19 +268,19 @@
       "@id": "https://github.com/isabellayaoshihan/elis-project#data/processed/bea_fips_crosswalk.csv",
       "@type": "dcat:Dataset",
       "title": "BEA FIPS crosswalk",
-      "description": "Mapping of BEA reporting geographies to ACS counties.",
+      "description": "Correspondence between BEA reporting units and ACS county identifiers.",
       "distribution": [
         {
           "@type": "dcat:Distribution",
           "title": "BEA FIPS crosswalk",
-          "description": "Mapping of BEA reporting geographies to ACS counties.",
-          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/da12766531d4f60563a423ed08ccc39a35b7f02d/data/processed/bea_fips_crosswalk.csv",
-          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/da12766531d4f60563a423ed08ccc39a35b7f02d/data/processed/bea_fips_crosswalk.csv",
+          "description": "Correspondence between BEA reporting units and ACS county identifiers.",
+          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/data/processed/bea_fips_crosswalk.csv",
+          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/af4db889fff6e7a878bb07075e6211d60241c1b3/data/processed/bea_fips_crosswalk.csv",
           "mediaType": "https://www.iana.org/assignments/media-types/text/csv",
           "license": "https://creativecommons.org/licenses/by/4.0/",
           "dct:rights": {
             "@type": "dct:RightsStatement",
-            "dct:description": "CC BY 4.0 applies only to rights held by project contributors; underlying U.S. government statistical data remain public domain. See https://github.com/isabellayaoshihan/elis-project/blob/main/docs/data_licensing.md."
+            "dct:description": "The CC BY 4.0 license covers only rights held by the project contributors. The underlying U.S. government statistics are public-domain material. Licensing details: https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/docs/data_licensing.md."
           }
         }
       ]
@@ -288,19 +289,19 @@
       "@id": "https://github.com/isabellayaoshihan/elis-project#results/rq1_correlations.csv",
       "@type": "dcat:Dataset",
       "title": "RQ1 correlations",
-      "description": "Weighted Pearson and unweighted Spearman correlations.",
+      "description": "Population-weighted Pearson and unweighted Spearman correlation estimates.",
       "distribution": [
         {
           "@type": "dcat:Distribution",
           "title": "RQ1 correlations",
-          "description": "Weighted Pearson and unweighted Spearman correlations.",
-          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/da12766531d4f60563a423ed08ccc39a35b7f02d/results/rq1_correlations.csv",
-          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/da12766531d4f60563a423ed08ccc39a35b7f02d/results/rq1_correlations.csv",
+          "description": "Population-weighted Pearson and unweighted Spearman correlation estimates.",
+          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/results/rq1_correlations.csv",
+          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/af4db889fff6e7a878bb07075e6211d60241c1b3/results/rq1_correlations.csv",
           "mediaType": "https://www.iana.org/assignments/media-types/text/csv",
           "license": "https://creativecommons.org/licenses/by/4.0/",
           "dct:rights": {
             "@type": "dct:RightsStatement",
-            "dct:description": "CC BY 4.0 applies only to rights held by project contributors; underlying U.S. government statistical data remain public domain. See https://github.com/isabellayaoshihan/elis-project/blob/main/docs/data_licensing.md."
+            "dct:description": "The CC BY 4.0 license covers only rights held by the project contributors. The underlying U.S. government statistics are public-domain material. Licensing details: https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/docs/data_licensing.md."
           }
         }
       ]
@@ -309,19 +310,19 @@
       "@id": "https://github.com/isabellayaoshihan/elis-project#results/rq1_rq3_models.csv",
       "@type": "dcat:Dataset",
       "title": "RQ1 and RQ3 regression estimates",
-      "description": "Model coefficients and HC1 uncertainty.",
+      "description": "Regression coefficients, HC1 robust standard errors, confidence intervals and model statistics.",
       "distribution": [
         {
           "@type": "dcat:Distribution",
           "title": "RQ1 and RQ3 regression estimates",
-          "description": "Model coefficients and HC1 uncertainty.",
-          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/da12766531d4f60563a423ed08ccc39a35b7f02d/results/rq1_rq3_models.csv",
-          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/da12766531d4f60563a423ed08ccc39a35b7f02d/results/rq1_rq3_models.csv",
+          "description": "Regression coefficients, HC1 robust standard errors, confidence intervals and model statistics.",
+          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/results/rq1_rq3_models.csv",
+          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/af4db889fff6e7a878bb07075e6211d60241c1b3/results/rq1_rq3_models.csv",
           "mediaType": "https://www.iana.org/assignments/media-types/text/csv",
           "license": "https://creativecommons.org/licenses/by/4.0/",
           "dct:rights": {
             "@type": "dct:RightsStatement",
-            "dct:description": "CC BY 4.0 applies only to rights held by project contributors; underlying U.S. government statistical data remain public domain. See https://github.com/isabellayaoshihan/elis-project/blob/main/docs/data_licensing.md."
+            "dct:description": "The CC BY 4.0 license covers only rights held by the project contributors. The underlying U.S. government statistics are public-domain material. Licensing details: https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/docs/data_licensing.md."
           }
         }
       ]
@@ -330,19 +331,19 @@
       "@id": "https://github.com/isabellayaoshihan/elis-project#results/rq2_education_age.csv",
       "@type": "dcat:Dataset",
       "title": "RQ2 recent mobility composition",
-      "description": "Pooled educational attainment and age groups.",
+      "description": "Education and age distributions for recent interstate movers and nonmovers.",
       "distribution": [
         {
           "@type": "dcat:Distribution",
           "title": "RQ2 recent mobility composition",
-          "description": "Pooled educational attainment and age groups.",
-          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/da12766531d4f60563a423ed08ccc39a35b7f02d/results/rq2_education_age.csv",
-          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/da12766531d4f60563a423ed08ccc39a35b7f02d/results/rq2_education_age.csv",
+          "description": "Education and age distributions for recent interstate movers and nonmovers.",
+          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/results/rq2_education_age.csv",
+          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/af4db889fff6e7a878bb07075e6211d60241c1b3/results/rq2_education_age.csv",
           "mediaType": "https://www.iana.org/assignments/media-types/text/csv",
           "license": "https://creativecommons.org/licenses/by/4.0/",
           "dct:rights": {
             "@type": "dct:RightsStatement",
-            "dct:description": "CC BY 4.0 applies only to rights held by project contributors; underlying U.S. government statistical data remain public domain. See https://github.com/isabellayaoshihan/elis-project/blob/main/docs/data_licensing.md."
+            "dct:description": "The CC BY 4.0 license covers only rights held by the project contributors. The underlying U.S. government statistics are public-domain material. Licensing details: https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/docs/data_licensing.md."
           }
         }
       ]
@@ -351,19 +352,19 @@
       "@id": "https://github.com/isabellayaoshihan/elis-project#results/rq2_birthplace_composition.csv",
       "@type": "dcat:Dataset",
       "title": "RQ2 birthplace composition",
-      "description": "Pooled birthplace-group comparison.",
+      "description": "Education and age distributions by state-of-birth group.",
       "distribution": [
         {
           "@type": "dcat:Distribution",
           "title": "RQ2 birthplace composition",
-          "description": "Pooled birthplace-group comparison.",
-          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/da12766531d4f60563a423ed08ccc39a35b7f02d/results/rq2_birthplace_composition.csv",
-          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/da12766531d4f60563a423ed08ccc39a35b7f02d/results/rq2_birthplace_composition.csv",
+          "description": "Education and age distributions by state-of-birth group.",
+          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/results/rq2_birthplace_composition.csv",
+          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/af4db889fff6e7a878bb07075e6211d60241c1b3/results/rq2_birthplace_composition.csv",
           "mediaType": "https://www.iana.org/assignments/media-types/text/csv",
           "license": "https://creativecommons.org/licenses/by/4.0/",
           "dct:rights": {
             "@type": "dct:RightsStatement",
-            "dct:description": "CC BY 4.0 applies only to rights held by project contributors; underlying U.S. government statistical data remain public domain. See https://github.com/isabellayaoshihan/elis-project/blob/main/docs/data_licensing.md."
+            "dct:description": "The CC BY 4.0 license covers only rights held by the project contributors. The underlying U.S. government statistics are public-domain material. Licensing details: https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/docs/data_licensing.md."
           }
         }
       ]
@@ -372,19 +373,19 @@
       "@id": "https://github.com/isabellayaoshihan/elis-project#results/rq2_county_differences.csv",
       "@type": "dcat:Dataset",
       "title": "RQ2 county comparisons",
-      "description": "Paired county summary statistics.",
+      "description": "Paired county-level comparisons of demographic measures.",
       "distribution": [
         {
           "@type": "dcat:Distribution",
           "title": "RQ2 county comparisons",
-          "description": "Paired county summary statistics.",
-          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/da12766531d4f60563a423ed08ccc39a35b7f02d/results/rq2_county_differences.csv",
-          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/da12766531d4f60563a423ed08ccc39a35b7f02d/results/rq2_county_differences.csv",
+          "description": "Paired county-level comparisons of demographic measures.",
+          "accessURL": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/results/rq2_county_differences.csv",
+          "downloadURL": "https://raw.githubusercontent.com/isabellayaoshihan/elis-project/af4db889fff6e7a878bb07075e6211d60241c1b3/results/rq2_county_differences.csv",
           "mediaType": "https://www.iana.org/assignments/media-types/text/csv",
           "license": "https://creativecommons.org/licenses/by/4.0/",
           "dct:rights": {
-            "@type": "dct:RightsStatement",
-            "dct:description": "CC BY 4.0 applies only to rights held by project contributors; underlying U.S. government statistical data remain public domain. See https://github.com/isabellayaoshihan/elis-project/blob/main/docs/data_licensing.md."
+            "@type": "dcat:RightsStatement",
+            "dct:description": "The CC BY 4.0 license covers only rights held by the project contributors. The underlying U.S. government statistics are public-domain material. Licensing details: https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/docs/data_licensing.md."
           }
         }
       ]
@@ -392,16 +393,16 @@
   ],
   "foaf:page": [
     {
-      "@id": "https://github.com/isabellayaoshihan/elis-project/blob/main/data_dictionary.md"
+      "@id": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/data_dictionary.md"
     },
     {
-      "@id": "https://github.com/isabellayaoshihan/elis-project/blob/main/docs/data_licensing.md"
+      "@id": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/docs/data_licensing.md"
     },
     {
-      "@id": "https://github.com/isabellayaoshihan/elis-project/blob/da12766531d4f60563a423ed08ccc39a35b7f02d/quality_assessment/integration_manifest.json"
+      "@id": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/quality_assessment/integration_manifest.json"
     },
     {
-      "@id": "https://github.com/isabellayaoshihan/elis-project/blob/da12766531d4f60563a423ed08ccc39a35b7f02d/Snakefile"
+      "@id": "https://github.com/isabellayaoshihan/elis-project/blob/af4db889fff6e7a878bb07075e6211d60241c1b3/Snakefile"
     }
   ]
 }
