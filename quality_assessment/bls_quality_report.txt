@@ -3,7 +3,7 @@
 ========================================================================================
   Study: US county labor-market conditions and interstate migration
   BLS: Local Area Unemployment Statistics | annual county observations
-  Assessment date: 2026-11-06  |  Coverage: 2015-2024
+  Assessment date: 2026-12-07  |  Coverage: 2015-2024
   Scope: raw BLS quality; ACS reference used only in Section 07
 
 01  EXECUTIVE SUMMARY
@@ -210,7 +210,7 @@
   BLS input: data/raw/bls_laus_2015_2024_annual.json
   BLS SHA-256: df53e8ec6fa5e32cc0c138fa4a5305bb438ae2cf4486f42c2dd536eee076c26e
   ACS reference: data/raw/acs_2024_county_full.csv
-  ACS SHA-256: a1ec18a9ea7d190d54874415115e273145da399d69676bf93ad754b74a5a33b4
+  ACS SHA-256: 60f3a9f0e44976082acf1b21218c2fd81bdfc4648e60a1dcd4262268d2ac8c4b
   Script: scripts/bls_quality_assessment.py
   Output: quality_assessment/bls_quality_report.txt
 

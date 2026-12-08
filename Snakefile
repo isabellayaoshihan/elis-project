@@ -37,6 +37,8 @@ rule all:
 
         # Post-integration verification
         "quality_assessment/integration_verification.json",
+        "quality_assessment/excluded_vs_retained.csv",
+        "quality_assessment/excluded_vs_retained.md",
 
         # Data analysis
         "results/analysis_dataset.csv",
@@ -208,6 +210,15 @@ rule verify_integration:
     shell:
         "{PYTHON:q} {input.program:q}"
 
+rule compare_excluded_counties:
+    input:
+        "data/integrated/county_join_audit.csv",
+        program="scripts/compare_excluded_counties.py",
+    output:
+        "quality_assessment/excluded_vs_retained.csv",
+        "quality_assessment/excluded_vs_retained.md",
+    shell:
+        "{PYTHON:q} {input.program:q}"
 
 rule analyze:
     input:

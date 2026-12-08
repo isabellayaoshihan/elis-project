@@ -250,6 +250,8 @@ At first, RQ2 compared only recent movers with nonmovers. In December, we added 
 
 Early in the project, one version of the joined table was uploaded manually without a script, a cleaned file was duplicated, and text files could have different checksums on Windows and macOS because of line endings. We replaced the manual table with the output of the integration script, removed the duplicate file, added `.gitattributes`, and tested the final Snakemake workflow on a fresh clone of the repository.
 
+During workflow testing, we also encountered an architecture incompatibility between the Python environment and the system Git executable on an Apple Silicon Mac. Although Git worked directly in the terminal, the integration script could not invoke it from Python to record the source commit hash. We resolved the issue by prioritizing the compatible Git executable in the Conda environment and added environment verification and troubleshooting instructions to the reproducibility section.
+
 ## Reproducing
 
 ### Repository Structure
@@ -283,7 +285,7 @@ The [`Snakefile`](Snakefile) runs 14 scripts in the following order:
 
 ### Software Requirements and Environment Setup
 
-The workflow requires Python 3.12, Git, and the Python packages specified in [requirements.txt](requirements.txt). Git is required by the integration script to record the source commit hash for data provenance. The exact package versions from our test environment are recorded in [requirements-freeze.txt](requirements-freeze.txt).
+The workflow requires Python 3.12, Git, and the Python packages specified in [requirements.txt](requirements.txt). Git is required by the integration script to record the source commit hash for data provenance. The exact Python package versions from our Python 3.12.11 test environment are recorded in [requirements-freeze.txt](requirements-freeze.txt).
 
 First, clone the repository and check out the final release:
 
@@ -314,19 +316,28 @@ python --version
 git --version
 snakemake --version
 python -m pip check
+python -c "import subprocess; print(subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip())"
 ```
 
-The workflow was successfully tested using Python 3.12, Git 2.45.2, and Snakemake 9.13.7.
+The final command should return the current Git commit hash, confirming that Git can be invoked successfully from the active Python environment.
+
+During workflow testing, an architecture incompatibility between an Intel-based Python environment and the system Git executable on an Apple Silicon Mac caused the integration step to fail. The issue was resolved by prioritizing the compatible Git executable in the Conda environment. Users encountering a similar issue should verify that Python and Git are compatible and that the Conda environment's executable directory is prioritized in PATH.
+
+The workflow was successfully tested using Python 3.12.11 and Snakemake 9.13.7 on December 7, 2026.
 
 ### Option A: Reproduce the results from the committed data (no API keys needed)
 
-The raw data are committed to the repository (the largest file is 30 MB, so Box is not needed). From the repository root, run:
+The raw datasets and their SHA-256 checksums are committed to the repository (the largest file is 30 MB, so Box is not needed). To regenerate the outputs using the committed raw datasets, run the following command from the repository root:
 
 ```bash
-snakemake --cores 1
+snakemake --cores 1 --forceall
 ```
 
-Do not create `api_keys.txt` for this option. Snakemake uses the committed raw files and runs every step from quality assessment to figures, which takes about one minute. We tested this on a fresh clone on December 7, 2026. The regenerated tables matched the committed tables to within 10⁻¹⁴, and the only differences were report dates and recorded commit hashes.
+Do not create `api_keys.txt` for this option. Snakemake uses the committed raw files without re-acquiring data from the APIs and regenerates the quality assessment reports, cleaned datasets, integrated tables, analytical results, and visualizations.
+
+In an earlier fresh-clone test on December 7, 2026, the regenerated tables matched the committed tables to within 10⁻¹⁴, and the only differences were report dates and recorded commit hashes.
+
+The updated workflow was subsequently tested using Python 3.12.11 on December 7, 2026. All 12 scheduled jobs completed successfully, including integration verification, the excluded-versus-retained county comparison, statistical analysis, and visualization.
 
 ### Option B: Re-acquire the data from the APIs
 
@@ -346,13 +357,23 @@ BLS_API_KEY = "YOUR_BLS_API_KEY"
 BEA_API_KEY = "YOUR_BEA_API_KEY"
 ```
 
-Replace the placeholders with your own API keys. The file is excluded from version control through [.gitignore](.gitignore) to prevent the disclosure of private credentials.
+Replace the placeholders with your own API keys. The file is excluded from version control through [.gitignore](.gitignore) to prevent the disclosure of private credentials. Never commit or share this file.
 
-No modifications to the Python scripts are required. Then run the whole workflow:
+Before executing the full workflow, ensure that `api_keys.txt` exists in the repository root and contains valid API credentials. No modifications to the Python scripts are required.
+
+First, perform a dry run that explicitly includes all three data acquisition rules:
 
 ```bash
-snakemake --cores 1 --forceall
+snakemake --cores 1 --dry-run --forceall all acquire_acs acquire_bls acquire_bea
 ```
+
+Confirm that `acquire_acs`, `acquire_bls`, and `acquire_bea` appear in the scheduled jobs. Then execute the full workflow:
+
+```bash
+snakemake --cores 1 --forceall all acquire_acs acquire_bls acquire_bea
+```
+
+We recommend performing this option in a separate clone of the repository because re-acquiring the data may overwrite the committed raw datasets and regenerate the downstream outputs.
 
 #### Reproducibility and Data Versioning
 
@@ -362,12 +383,20 @@ During workflow testing on December 5, 2026, changes were observed in the BEA GD
 
 The main analytical findings remained consistent. However, the p-value for GDP growth in the unweighted robustness model changed from 0.0344 to 0.0548, affecting its statistical significance at the 5% level.
 
-The input datasets, corresponding checksums, and analytical outputs committed to the repository preserve the data versions used in the reported findings.
-
+The input datasets, corresponding checksums, and analytical outputs committed to the repository preserve the data versions used in the reported findings. Therefore, Option A is recommended for reproducing the reported results, while Option B is intended for re-acquiring the source data and regenerating the analysis.
 
 ### Expected Outputs
 
-After running either option, the following files should be present: the cleaned files in [`data/processed/`](data/processed/), the three tables in [`data/integrated/`](data/integrated/), [`integration_verification.json`](quality_assessment/integration_verification.json) with `"result": "passed"`, [`excluded_vs_retained.csv`](quality_assessment/excluded_vs_retained.csv), the result tables and [`analysis_summary.md`](results/analysis_summary.md) in [`results/`](results/), and four figures in [`results/figures/`](results/figures/).
+After successfully running either option, the following files should be present:
+
+- Quality assessment and cleaning reports in [`quality_assessment/`](quality_assessment/)
+- Cleaned datasets in [`data/processed/`](data/processed/)
+- Three integrated tables in [`data/integrated/`](data/integrated/)
+- [`integration_verification.json`](quality_assessment/integration_verification.json) with `"result": "passed"`
+- [`excluded_vs_retained.csv`](quality_assessment/excluded_vs_retained.csv) and [`excluded_vs_retained.md`](quality_assessment/excluded_vs_retained.md)
+- Statistical result tables and [`analysis_summary.md`](results/analysis_summary.md) in [`results/`](results/)
+- Four visualization figures in [`results/figures/`](results/figures/)
+
 
 
 ## Licenses and Metadata

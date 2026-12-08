@@ -1,5 +1,6 @@
-# Output of 'pip freeze' from the environment used for the fresh-clone workflow test
-# (python -m pip install -r requirements.txt, Python 3.13.18, December 7, 2026)
+# Python 3.12.11
+# Generated on 2026-12-07
+# Installed Python packages in the project environment
 appdirs==1.4.4
 argparse-dataclass==2.0.0
 attrs==26.1.0
@@ -44,6 +45,7 @@ requests==2.32.5
 reretry==0.11.8
 rpds-py==2026.9.1
 scipy==1.17.0
+setuptools==78.1.1
 smart_open==7.7.1
 smmap==5.0.3
 snakemake==9.13.7
@@ -58,7 +60,9 @@ tabulate==0.10.0
 tenacity==9.2.1
 throttler==1.2.3
 traitlets==5.16.1
+typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0
+wheel==0.45.1
 wrapt==2.5.2
 yte==1.9.4
