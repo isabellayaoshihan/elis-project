@@ -377,13 +377,14 @@ We recommend performing this option in a separate clone of the repository becaus
 
 #### Reproducibility and Data Versioning
 
-The workflow retrieves data directly from government APIs. Because data providers may revise previously published estimates, subsequent executions may produce differences in raw datasets, SHA-256 checksums, and analytical results.
+When using Option B, the workflow retrieves data directly from government APIs. Because data providers may revise previously published estimates, subsequent downloads may produce differences in raw datasets, SHA-256 checksums, and analytical results.
 
-During workflow testing on December 5, 2026, changes were observed in the BEA GDP estimates, while differences observed in the BLS raw API responses included response-time metadata.
+On December 7, 2026, the complete workflow was successfully tested in a separate clone of the updated repository using Python 3.12.11 and Snakemake 9.13.7. All 15 scheduled jobs completed successfully, including all three API acquisition steps, data quality assessment, cleaning, integration, integration verification, statistical analysis, and visualization. The integration verification passed, and the final sample remained unchanged at 3,080 counties.
 
-The main analytical findings remained consistent. However, the p-value for GDP growth in the unweighted robustness model changed from 0.0344 to 0.0548, affecting its statistical significance at the 5% level.
+Compared with the results generated from the committed raw datasets, the main analytical findings remained consistent. However, revisions to BEA GDP estimates changed the p-value for GDP growth in the unweighted robustness model from 0.0344 to 0.0548, affecting its statistical significance at the 5% level.
 
-The input datasets, corresponding checksums, and analytical outputs committed to the repository preserve the data versions used in the reported findings. Therefore, Option A is recommended for reproducing the reported results, while Option B is intended for re-acquiring the source data and regenerating the analysis.
+The committed raw datasets, corresponding checksums, and analytical outputs preserve the data versions used in the reported findings. Therefore, Option A is recommended for reproducing the reported results, while Option B is intended for re-acquiring the source data and regenerating the analysis.
+
 
 ### Expected Outputs
 
