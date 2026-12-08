@@ -257,17 +257,25 @@ During workflow testing, we also encountered an architecture incompatibility bet
 ### Repository Structure
 
 ```text
-data/raw/             unmodified API downloads, each with a .sha256 checksum
-data/processed/       cleaned table for each source and the BEA to county crosswalk
-data/integrated/      joined county tables and the list of excluded counties
-quality_assessment/   quality, cleaning, and integration reports and the county geography review
-results/              analysis tables, summary, and figures/
-scripts/              one script for each step
-Snakefile             workflow from acquisition to figures
-docs/                 Data dictionaries, data licensing, metadata validation, and analysis handoff documentation
+data/raw/                 Raw datasets and SHA-256 checksums
+data/processed/           Cleaned datasets and BEA FIPS crosswalk
+data/integrated/          Integrated county datasets and exclusions
+quality_assessment/       Quality, cleaning, and integration reports
+results/                  Analysis datasets, results, and figures
+scripts/                  Individual workflow scripts
+docs/                     Supporting CSV dictionaries, data licensing,
+                          metadata validation, and analysis handoff
+Snakefile                 Automated end-to-end workflow
+requirements.txt          Required Python packages
+requirements-freeze.txt   Exact installed package versions
+data_dictionary.md        Main Markdown data dictionary
+metadata.json             Machine-readable descriptive metadata
+LICENSE                   Software license
+README.md                 Final project report
 ```
 
 Scripts are named by data source and step (for example, `acquire_acs.py`, `acs_quality_assessment.py`, and `acs_clean.py`), so each output can be traced to the script that created it. All paths are relative to the repository root.
+
 
 ### Workflow
 
